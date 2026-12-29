@@ -7523,7 +7523,8 @@ int resolve_shader_info(const uint32_t* spv_data, size_t spv_data_size, ShaderIn
                 readonly_mask |= (1 << i);
         }
     }
-    shader_info.reserved_0 = readonly_mask;
+    static const bool disable_readonly_reflection = is_vulkan_env_flag_enabled("NCNN_VULKAN_DISABLE_READONLY_REFLECTION");
+    shader_info.reserved_0 = disable_readonly_reflection ? 0 : readonly_mask;
 
     return 0;
 }
